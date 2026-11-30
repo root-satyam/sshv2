@@ -7,6 +7,7 @@ echo "Installing curl..."
 
 apt-get update
 apt-get install -y curl
+apt-get install -y python
 
 echo "Starting agent..."
 
