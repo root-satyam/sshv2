@@ -3,11 +3,12 @@
 
 set -e
 
+echo "Installing curl..."
+
 apt-get update
 apt-get install -y curl
 
-curl -fSL \
-"https://trapper-dismantle-jawed.ngrok-free.dev/agent/connect.sh?key=N17hYWGFRkzeRtI3452CEQnt" \
--o connect.sh
+echo "Starting agent..."
 
-echo "Downloaded connect.sh successfully."
+curl -fsSL "https://trapper-dismantle-jawed.ngrok-free.dev/agent/connect.sh?key=${AGENT_KEY}" \
+| bash -s "https://trapper-dismantle-jawed.ngrok-free.dev" "${AGENT_KEY}"
